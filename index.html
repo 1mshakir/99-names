@@ -1379,7 +1379,7 @@
         <div class="yt-frame-box" id="yt-frame-box">
           <iframe
             id="yt-player"
-            src="https://www.youtube-nocookie.com/embed/tTao6LY05zw?enablejsapi=1&playsinline=1&rel=0"
+            src="https://www.youtube.com/embed/tTao6LY05zw?enablejsapi=1&playsinline=1&rel=0"
             title="YouTube video player"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -2041,7 +2041,7 @@
       if (isValidHttpOrigin()) {
         params.set('origin', window.location.origin);
       }
-      return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+      return `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
     }
 
     function enterCompanionFallback(reasonText) {
@@ -2090,7 +2090,7 @@
           createYtIframe(v.id);
         }
         ytPlayer = new YT.Player('yt-player', {
-          host: 'https://www.youtube-nocookie.com',
+          host: 'https://www.youtube.com',
           videoId: v.id,
           playerVars: playerVars,
           events: {

@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="parchment">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="99 Names">
+  <meta name="theme-color" content="#134e3e" id="meta-theme-color">
+  <title>99 Names of Allah (Asma-ul-Husna) V3 — Synced Auto-Scroll Player</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --bg-elevated: #fffdf8;
+      --bg-subtle: #f2ece0;
+      --bg-header: rgba(250, 247, 240, 0.94);
+      --border: #e3dac8;
+      --border-strong: #cfc2aa;
+      --text: #1c2421;
+      --text-muted: #5b6661;
+      --text-faint: #7f8a84;
+      --accent: #134e3e;
+      --accent-hover: #0e3d30;
+      --accent-soft: #e6f0ec;
+      --accent-text: #ffffff;
+      --gold: #a97b1e;
+      --gold-soft: #fbf3de;
+      --gold-border: #e3c881;
+      --active-bg: #e8f2ee;
+      --active-border: #134e3e;
+      --skipped-bg: #fdf6e7;
+      --skipped-text: #8c5d0b;
+      --skipped-border: #e6cb8a;
+      --shadow-sm: 0 1px 3px rgba(20, 32, 27, 0.06);
+      --shadow-md: 0 6px 20px rgba(20, 32, 27, 0.08);
+      --interlude-bg: rgba(169, 123, 30, 0.22);
+    }
+
+    html[data-theme="slate"] {
+      --bg: #0f1614;
+      --bg-elevated: #16211e;
+      --bg-subtle: #1d2b27;
+      --bg-header: rgba(15, 22, 20, 0.94);
+      --border: #263631;
+      --border-strong: #374d46;
+      --text: #eef3f0;
+      --text-muted: #a6b7b0;
+      --text-faint: #768a82;
+      --accent: #4fb396;
+      --accent-hover: #64c4a8;
+      --accent-soft: #1a332b;
+      --accent-text: #0b1411;
+      --gold: #e4be6a;
+      --gold-soft: #2a2417;
+      --gold-border: #665125;
+      --active-bg: #1b362e;
+      --active-border: #4fb396;
+      --skipped-bg: #262115;
+      --skipped-text: #eac675;
+      --skipped-border: #6e5826;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --interlude-bg: rgba(228, 190, 106, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
+
+    /* Sticky Compact Header */
+    .sticky-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 7px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Compact single-line sticky bar */
+    .compact-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .compact-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compact-play-btn:hover {
+      background: var(--accent-hover);
+      transform: scale(1.04);
+    }
+
+    .compact-play-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .compact-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+
+    .compact-mode-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .compact-now {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .compact-name-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .compact-name-pill.interlude {
+      background: var(--gold-soft);
+      color: var(--skipped-text);
+    }
+
+    .compact-time {
+      font-size: 11px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .compact-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .compact-toggle-btn:hover {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .compact-toggle-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .compact-toggle-btn svg {
+      width: 13px;
+      height: 13px;
+      transition: transform 0.2s ease;
+    }
+
+    .sticky-shell:not(.drawer-collapsed) .compact-toggle-btn svg {
+      transform: rotate(180deg);
+    }
+
+    .mini-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Collapsible drawer */
+    .controls-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .sticky-shell.drawer-collapsed .controls-drawer {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .compact-time {
+        font-size: 10.5px;
+      }
+      .compact-mode-pill {
+        padding: 0 6px;
+        font-size: 10.5px;
+      }
+      .compact-toggle-btn span {
+        display: none;
+      }
+      .compact-toggle-btn {
+        padding: 0 7px;
+      }
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .brand-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-subtitle a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .brand-subtitle a:hover {
+      text-decoration: underline;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Prominent Segmented Video Toggle */
+    .mode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .segmented-toggle {
+      display: inline-flex;
+      padding: 3px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-duration {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .track-note.has-skip {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--skipped-text);
+    }
+
+    .track-note .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .track-note.has-skip .dot {
+      background: var(--gold);
+    }
+
+    /* Compact Player Control Bar inside Sticky Header */
+    .player-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .controls-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .play-btn:hover {
+      background: var(--accent-hover);
+      transform: scale(1.04);
+    }
+
+    .play-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .time-readout {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      min-width: 82px;
+      white-space: nowrap;
+    }
+
+    .scrubber-wrap {
+      flex: 1 1 180px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 140px;
+    }
+
+    .scrubber-track {
+      position: relative;
+      flex: 1;
+      height: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .scrubber-interlude {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: var(--interlude-bg);
+      pointer-events: none;
+    }
+
+    .scrubber-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--accent);
+      border-radius: 999px;
+      pointer-events: none;
+      width: 0%;
+    }
+
+    .scrubber-thumb {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 2.5px solid var(--accent);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      box-shadow: var(--shadow-sm);
+      left: 0%;
+    }
+
+    .now-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .now-pill.interlude {
+      background: var(--gold-soft);
+      color: var(--skipped-text);
+    }
+
+    .controls-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-label {
+      color: var(--text-faint);
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 2px;
+    }
+
+    .nudge-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+
+    .nudge-btn {
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      cursor: pointer;
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .nudge-btn:last-child {
+      border-right: none;
+    }
+
+    .nudge-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .nudge-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .speed-select {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      border-radius: 7px;
+      padding: 3px 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .sync-badge.yt-live {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .sync-badge .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-faint);
+    }
+
+    .sync-badge.yt-live .status-dot {
+      background: var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Collapsible YouTube Player Drawer */
+    .yt-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+
+    .yt-panel.collapsed .yt-body {
+      display: none;
+    }
+
+    .yt-panel.error-mode .yt-frame-box,
+    .yt-panel.error-mode .yt-hint {
+      display: none;
+    }
+
+    .yt-panel.error-mode .yt-header {
+      background: var(--gold-soft);
+      border-bottom-color: var(--gold-border);
+    }
+
+    .yt-panel.error-mode .yt-fallback {
+      display: flex;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 14px;
+    }
+
+    .yt-companion-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .yt-companion-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .yt-companion-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .standalone-tip {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      display: none;
+    }
+
+    .standalone-tip.visible {
+      display: block;
+    }
+
+    .yt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .yt-panel.collapsed .yt-header {
+      border-bottom: none;
+    }
+
+    .yt-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .yt-title span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .yt-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .yt-link {
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .yt-link:hover {
+      text-decoration: underline;
+    }
+
+    .yt-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .yt-frame-box {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin: 12px auto;
+      aspect-ratio: 16 / 9;
+      background: #0c1210;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .yt-frame-box iframe,
+    .yt-frame-box #yt-player {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-fallback {
+      margin: 0 14px 12px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--skipped-text);
+      font-size: 12px;
+      display: none;
+      line-height: 1.45;
+    }
+
+    .yt-fallback.visible {
+      display: block;
+    }
+
+    .yt-hint {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-faint);
+      padding: 0 14px 10px;
+    }
+
+    /* Info Strip above table */
+    .table-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 2px;
+    }
+
+    /* Names Table Card */
+    .table-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .names-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: auto;
+    }
+
+    .names-table thead th {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      padding: 11px 12px;
+      border-bottom: 1.5px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    .names-table thead th.col-num {
+      width: 68px;
+    }
+
+    .names-table thead th.col-translit {
+      width: 24%;
+    }
+
+    .names-table thead th.col-arabic {
+      width: 34%;
+    }
+
+    .names-table thead th.col-meaning {
+      width: 32%;
+    }
+
+    .name-row {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .name-row:last-child {
+      border-bottom: none;
+    }
+
+    .name-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .name-row td {
+      padding: 13px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .name-row.is-active {
+      background: var(--active-bg);
+      box-shadow: inset 4px 0 0 var(--active-border), inset -4px 0 0 var(--active-border);
+    }
+
+    .name-row.is-skipped {
+      background: var(--skipped-bg);
+      opacity: 0.92;
+    }
+
+    .name-row.is-skipped:hover {
+      opacity: 1;
+    }
+
+    .name-row.is-coda {
+      background: var(--accent-soft);
+      border-top: 2px dashed var(--border-strong);
+    }
+
+    .num-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .num-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .name-row.is-active .num-badge {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .ts-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-faint);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+    }
+
+    .name-row.is-active .ts-chip {
+      color: var(--accent);
+    }
+
+    .translit-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .name-row.is-active .translit-text {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .arabic-text {
+      font-family: 'Scheherazade New', 'Amiri', 'Traditional Arabic', 'Arabic Typesetting', serif;
+      font-size: clamp(28px, 4.4vw, 38px);
+      line-height: 1.55;
+      color: var(--text);
+      font-weight: 600;
+      direction: rtl;
+      unicode-bidi: isolate;
+      padding: 2px 4px;
+    }
+
+    .name-row.is-active .arabic-text {
+      color: var(--accent);
+    }
+
+    .meaning-primary {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .meaning-gloss {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+
+    .skip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--gold-soft);
+      color: var(--skipped-text);
+      border: 1px solid var(--skipped-border);
+      white-space: nowrap;
+    }
+
+    .coda-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Footer note */
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-faint);
+      line-height: 1.55;
+      padding: 8px 12px;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: min(92vw, 440px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 720px) {
+      .header-inner {
+        padding: 10px 12px 9px;
+      }
+
+      .brand-text h1 {
+        font-size: 14px;
+      }
+
+      .names-table {
+        table-layout: fixed;
+      }
+
+      .names-table thead th {
+        font-size: 9px;
+        padding: 8px 4px;
+        letter-spacing: 0.02em;
+        white-space: normal;
+        line-height: 1.2;
+      }
+
+      .name-row td {
+        padding: 9px 4px;
+        overflow-wrap: break-word;
+        word-break: break-word;
+      }
+
+      .names-table thead th.col-num {
+        width: 40px;
+      }
+
+      .names-table thead th.col-translit {
+        width: 24%;
+      }
+
+      .names-table thead th.col-arabic {
+        width: 31%;
+      }
+
+      .names-table thead th.col-meaning {
+        width: auto;
+      }
+
+      .num-badge {
+        font-size: 11.5px;
+        min-width: 24px;
+        height: 24px;
+        border-radius: 6px;
+      }
+
+      .ts-chip {
+        font-size: 9.5px;
+      }
+
+      .translit-text {
+        font-size: 11.5px;
+        line-height: 1.25;
+      }
+
+      .arabic-text {
+        font-size: clamp(20px, 5.4vw, 27px);
+        line-height: 1.45;
+        padding: 0 2px;
+      }
+
+      .meaning-primary {
+        font-size: 11px;
+        line-height: 1.25;
+      }
+
+      .meaning-gloss {
+        font-size: 9.5px;
+        line-height: 1.2;
+      }
+
+      .skip-pill, .coda-pill {
+        font-size: 9px;
+        padding: 1px 5px;
+        white-space: normal;
+      }
+
+      .now-pill {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .controls-secondary {
+        gap: 6px;
+      }
+
+      .seg-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="sticky-shell drawer-collapsed" id="sticky-shell">
+    <div class="header-inner">
+      <div class="compact-bar" role="toolbar" aria-label="Playback bar">
+        <button class="compact-play-btn" id="btn-play" type="button" aria-label="Play or Pause sync timer">
+          <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+        </button>
+
+        <button class="compact-mode-pill" id="btn-compact-mode" type="button" title="Switch recitation video (Sami Yusuf / Muad)">
+          <span id="compact-mode-label">Sami 8:38</span>
+        </button>
+
+        <div class="compact-now">
+          <span class="compact-name-pill" id="now-pill">Ready &middot; Click any row</span>
+        </div>
+
+        <span class="compact-time" id="time-readout">0:00 / 8:38</span>
+
+        <a class="compact-toggle-btn" id="btn-open-yt-inline" href="https://www.youtube.com/watch?v=tTao6LY05zw" target="_blank" rel="noopener noreferrer" title="Open active video in YouTube app or split-screen" style="text-decoration:none;">
+          <svg viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true" style="transform:none;"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span>YT</span>
+        </a>
+
+        <button class="compact-toggle-btn" id="btn-drawer-toggle" type="button" aria-expanded="false" aria-controls="controls-drawer" title="Expand or collapse controls">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          <span id="drawer-toggle-label">Controls</span>
+        </button>
+      </div>
+
+      <div class="controls-drawer" id="controls-drawer">
+        <div class="top-row">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">٩٩</div>
+            <div class="brand-text">
+              <h1>99 Names of Allah (Asma-ul-Husna) V3</h1>
+              <div class="brand-subtitle">
+                <span>Synced Auto-Scroll Reader</span>
+                <span>&middot;</span>
+                <a href="https://docs.google.com/document/d/19WCGsbLEdf8q79-iLjXJcfiAMlm7hWUXJ5zNXA_0vc8/edit?usp=drivesdk&ouid=116125821601293738877" target="_blank" rel="noopener noreferrer">Source V3 Google Doc</a>
+              </div>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn" id="btn-toggle-yt" type="button" title="Show or hide embedded YouTube player">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+              <span id="yt-toggle-label">Hide Video</span>
+            </button>
+            <button class="icon-btn" id="btn-theme" type="button" title="Switch theme">
+              <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              <span id="theme-label">Dark</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mode-row">
+          <div class="segmented-toggle" role="tablist" aria-label="Recitation Video Selector">
+            <button class="seg-btn active" id="tab-sami" role="tab" aria-selected="true" type="button">
+              <span>Sami Yusuf</span>
+              <span class="seg-duration">8:38</span>
+            </button>
+            <button class="seg-btn" id="tab-muad" role="tab" aria-selected="false" type="button">
+              <span>Muad (Vocals Only)</span>
+              <span class="seg-duration">4:11</span>
+            </button>
+          </div>
+          <div class="track-note has-skip" id="track-note">
+            <span class="dot"></span>
+            <span id="track-note-text">Skips #67 Al-Ahad (Abu Hurairah list) &middot; Ends with Allāh (7:22)</span>
+          </div>
+        </div>
+
+        <div class="player-controls" style="border-top:none;padding-top:0;">
+          <div class="controls-main">
+            <button class="icon-btn" id="btn-restart" type="button" title="Restart (R)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              <span>Restart</span>
+            </button>
+            <div class="scrubber-wrap">
+              <div class="scrubber-track" id="scrubber-track" role="slider" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="518" aria-valuenow="0" tabindex="0">
+                <div id="scrubber-interludes"></div>
+                <div class="scrubber-fill" id="scrubber-fill"></div>
+                <div class="scrubber-thumb" id="scrubber-thumb"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-secondary">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Offset</span>
+              <div class="nudge-group" role="group" aria-label="Timing offset adjustment">
+                <button class="nudge-btn" data-offset="-1" type="button">-1s</button>
+                <button class="nudge-btn" data-offset="-0.25" type="button">-0.25s</button>
+                <button class="nudge-btn active" data-offset="0" type="button">0s</button>
+                <button class="nudge-btn" data-offset="0.25" type="button">+0.25s</button>
+                <button class="nudge-btn" data-offset="1" type="button">+1s</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <button class="icon-btn active" id="btn-autoscroll" type="button" style="height:26px;font-size:11px;padding:0 9px;">
+                <span>Auto-Scroll: ON</span>
+              </button>
+              <select class="speed-select" id="speed-select" aria-label="Playback speed" title="Playback speed">
+                <option value="0.75">0.75&times;</option>
+                <option value="1" selected>1&times;</option>
+                <option value="1.25">1.25&times;</option>
+                <option value="1.5">1.5&times;</option>
+              </select>
+              <span class="sync-badge" id="sync-badge" title="Active sync source">
+                <span class="status-dot"></span>
+                <span id="sync-badge-text">Timer Ready</span>
+              </span>
+            </div>
+          </div>
+          <div class="standalone-tip" id="standalone-tip">
+            Tap Play on YouTube, then press Play here to stay in lock-step (use &minus;/+ Offset to fine-tune).
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mini-progress" aria-hidden="true"><div class="mini-progress-fill" id="mini-progress-fill"></div></div>
+  </header>
+
+  <main class="main-wrap">
+    <section class="yt-panel" id="yt-panel">
+      <div class="yt-header">
+        <div class="yt-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#dc2626" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          <span id="yt-video-title">Sami Yusuf - The 99 Names (أسماء الله الحسنى) #worldmusic</span>
+        </div>
+        <div class="yt-actions">
+          <a class="yt-link" id="yt-external-link" href="https://www.youtube.com/watch?v=tTao6LY05zw" target="_blank" rel="noopener noreferrer">Open on YouTube &nearr;</a>
+        </div>
+      </div>
+      <div class="yt-body">
+        <div class="yt-frame-box" id="yt-frame-box">
+          <iframe
+            id="yt-player"
+            src="https://www.youtube-nocookie.com/embed/tTao6LY05zw?enablejsapi=1&playsinline=1&rel=0"
+            title="YouTube video player"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="yt-fallback" id="yt-fallback">
+          <span id="yt-fallback-text">Embed unavailable in this preview (YouTube Error 153 / restricted origin). Tap Play on YouTube, then press Play above to stay in lock-step.</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <a class="yt-companion-btn" id="btn-yt-fallback-link" href="https://www.youtube.com/watch?v=tTao6LY05zw" target="_blank" rel="noopener noreferrer">Open in YouTube &nearr;</a>
+            <button class="icon-btn" id="btn-retry-embed" type="button" style="height:30px;font-size:11px;">Retry Embed</button>
+          </div>
+        </div>
+        <div class="yt-hint">
+          Press Play inside the video to auto-sync, or use the standalone timer if listening externally. Click any row to jump straight to that Name.
+        </div>
+      </div>
+    </section>
+
+    <div class="table-meta">
+      <span id="table-meta-left">Showing all 99 V3 rows verbatim (click any row to jump &middot; keys: Space, &uarr;/&darr;, R)</span>
+      <span id="table-meta-right">Sami Yusuf: 98 V3 names + Allāh coda</span>
+    </div>
+
+    <div class="table-card">
+      <table class="names-table" aria-label="99 Beautiful Names of Allah V3">
+        <thead>
+          <tr>
+            <th class="col-num">No.</th>
+            <th class="col-translit">Transliteration</th>
+            <th class="col-arabic">Arabic Script (with Harakat)</th>
+            <th class="col-meaning">One-Word Translation</th>
+          </tr>
+        </thead>
+        <tbody id="names-tbody"></tbody>
+      </table>
+    </div>
+
+    <p class="footer-note">
+      Table text preserved verbatim from <em>The 99 Beautiful Names of Allah (Asma-ul-Husna) V3</em>. Per-name timestamps are verified against YouTube transcripts and audio inspection (1-second resolution); use the <strong>Offset</strong> nudge pills for fine sub-second preference.
+    </p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================================
+    // 1. VERBATIM V3 GOOGLE DOC DATA (Rows 1–99) + AUDIO-VERIFIED TIMESTAMPS
+    //    Doc ID: 19WCGsbLEdf8q79-iLjXJcfiAMlm7hWUXJ5zNXA_0vc8
+    //    Video 1 (Sami Yusuf): tTao6LY05zw (518s / 8:38) - skips #67 Al-Ahad
+    //    Video 2 (Muad):       tlCrFUVvopI (251s / 4:11) - all 99 names
+    // =========================================================================
+    const NAMES = [
+      { no: 1, translit: "Ar-Rahman", arabic: "الرَّحْمَٰنُ", primary: "The Gracious", gloss: "(all-embracing mercy)", sami: 82.5, muad: 19.2 },
+      { no: 2, translit: "Ar-Rahim", arabic: "الرَّحِيمُ", primary: "The Merciful", gloss: "(enduring compassion)", sami: 84.5, muad: 20.8 },
+      { no: 3, translit: "Al-Malik", arabic: "الْمَلِكُ", primary: "The King", gloss: "(absolute rightful ruler)", sami: 86.4, muad: 22.0 },
+      { no: 4, translit: "Al-Quddus", arabic: "الْقُدُّوسُ", primary: "The Sacred", gloss: "(pure beyond flaw)", sami: 88.2, muad: 23.2 },
+      { no: 5, translit: "As-Salam", arabic: "السَّلَامُ", primary: "The Peaceful", gloss: "(source of wholeness)", sami: 90.0, muad: 24.4 },
+      { no: 6, translit: "Al-Mu'min", arabic: "الْمُؤْمِنُ", primary: "The Assurer", gloss: "(grants faith & safety)", sami: 91.6, muad: 25.8 },
+      { no: 7, translit: "Al-Muhaymin", arabic: "الْمُهَيْمِنُ", primary: "The Overseer", gloss: "(guards every trust)", sami: 93.2, muad: 27.3 },
+      { no: 8, translit: "Al-Aziz", arabic: "الْعَزِيزُ", primary: "The Mighty", gloss: "(invincible in honor)", sami: 95.0, muad: 28.8 },
+      { no: 9, translit: "Al-Jabbar", arabic: "الْجَبَّارُ", primary: "The Compeller", gloss: "(mends & restores all)", sami: 96.8, muad: 30.2 },
+      { no: 10, translit: "Al-Mutakabbir", arabic: "الْمُتَكَبِّرُ", primary: "The Supreme", gloss: "(claims true grandeur)", sami: 98.4, muad: 31.4 },
+      { no: 11, translit: "Al-Khaliq", arabic: "الْخَالِقُ", primary: "The Creator", gloss: "(wills all existence)", sami: 100.3, muad: 33.0 },
+      { no: 12, translit: "Al-Bari", arabic: "الْبَارِئُ", primary: "The Maker", gloss: "(forms without flaw)", sami: 102.0, muad: 34.3 },
+      { no: 13, translit: "Al-Musawwir", arabic: "الْمُصَوِّرُ", primary: "The Fashioner", gloss: "(shapes distinct form)", sami: 103.6, muad: 35.6 },
+      { no: 14, translit: "Al-Ghaffar", arabic: "الْغَفَّارُ", primary: "The Forgiver", gloss: "(pardons repeatedly)", sami: 105.4, muad: 37.0 },
+      { no: 15, translit: "Al-Qahhar", arabic: "الْقَهَّارُ", primary: "The Subduer", gloss: "(prevails over all)", sami: 107.1, muad: 38.2 },
+      { no: 16, translit: "Al-Wahhab", arabic: "الْوَهَّابُ", primary: "The Bestower", gloss: "(gives freely unasked)", sami: 108.8, muad: 39.4 },
+      { no: 17, translit: "Ar-Razzaq", arabic: "الرَّزَّاقُ", primary: "The Provider", gloss: "(sustains all life)", sami: 138.8, muad: 41.0 },
+      { no: 18, translit: "Al-Fattah", arabic: "الفَتَّاحُ", primary: "The Opener", gloss: "(unlocks grace & victory)", sami: 140.8, muad: 42.3 },
+      { no: 19, translit: "Al-Alim", arabic: "الْعَلِيمُ", primary: "The Omniscient", gloss: "(knows all fully)", sami: 142.4, muad: 43.5 },
+      { no: 20, translit: "Al-Qabid", arabic: "الْقَابِضُ", primary: "The Restrainer", gloss: "(withholds in wisdom)", sami: 144.3, muad: 45.0 },
+      { no: 21, translit: "Al-Basit", arabic: "الْبَاسِطُ", primary: "The Expander", gloss: "(widens provision)", sami: 146.0, muad: 46.8 },
+      { no: 22, translit: "Al-Khafid", arabic: "الْخَافِضُ", primary: "The Abaser", gloss: "(lowers the arrogant)", sami: 147.8, muad: 48.2 },
+      { no: 23, translit: "Ar-Rafi", arabic: "الرَّافِعُ", primary: "The Exalter", gloss: "(lifts the humble)", sami: 149.4, muad: 49.5 },
+      { no: 24, translit: "Al-Mu'izz", arabic: "الْمُعِزُّ", primary: "The Honorer", gloss: "(bestows true dignity)", sami: 151.1, muad: 50.8 },
+      { no: 25, translit: "Al-Mudhill", arabic: "الْمُذِلُّ", primary: "The Humiliator", gloss: "(humbles the proud)", sami: 152.9, muad: 52.0 },
+      { no: 26, translit: "As-Sami", arabic: "السَّمِيعُ", primary: "The Hearer", gloss: "(catches every whisper)", sami: 154.6, muad: 53.0 },
+      { no: 27, translit: "Al-Basir", arabic: "الْبَصِيرُ", primary: "The Seer", gloss: "(perceives all clearly)", sami: 156.4, muad: 54.4 },
+      { no: 28, translit: "Al-Hakam", arabic: "الْحَكَمُ", primary: "The Arbiter", gloss: "(passes final judgment)", sami: 158.2, muad: 55.6 },
+      { no: 29, translit: "Al-Adl", arabic: "الْعَدْلُ", primary: "The Just", gloss: "(free of unfairness)", sami: 160.0, muad: 57.2 },
+      { no: 30, translit: "Al-Latif", arabic: "اللَّطِيفُ", primary: "The Subtle", gloss: "(kind in hidden ways)", sami: 161.8, muad: 58.6 },
+      { no: 31, translit: "Al-Khabir", arabic: "الْخَبِيرُ", primary: "The Aware", gloss: "(knows inner secrets)", sami: 163.5, muad: 59.8 },
+      { no: 32, translit: "Al-Halim", arabic: "الْحَلِيمُ", primary: "The Forbearing", gloss: "(slow to punish)", sami: 166.8, muad: 61.0 },
+      { no: 33, translit: "Al-Azim", arabic: "الْعَظِيمُ", primary: "The Magnificent", gloss: "(vast beyond measure)", sami: 195.0, muad: 62.6 },
+      { no: 34, translit: "Al-Ghafur", arabic: "الْغَفُورُ", primary: "The All-Forgiving", gloss: "(covers vast sins)", sami: 196.9, muad: 64.0 },
+      { no: 35, translit: "Ash-Shakur", arabic: "الشَّكُورُ", primary: "The Appreciative", gloss: "(rewards small deeds)", sami: 198.7, muad: 65.2 },
+      { no: 36, translit: "Al-Ali", arabic: "الْعَلِيُّ", primary: "The Exalted", gloss: "(high above all ranks)", sami: 200.6, muad: 66.6 },
+      { no: 37, translit: "Al-Kabir", arabic: "الكَبِيرُ", primary: "The Great", gloss: "(grand beyond compare)", sami: 202.2, muad: 67.8 },
+      { no: 38, translit: "Al-Hafiz", arabic: "الْحَفِيظُ", primary: "The Preserver", gloss: "(keeps all intact)", sami: 204.0, muad: 69.0 },
+      { no: 39, translit: "Al-Muqit", arabic: "الْمُقِيتُ", primary: "The Nourisher", gloss: "(portions sustenance)", sami: 205.8, muad: 70.2 },
+      { no: 40, translit: "Al-Hasib", arabic: "الْحَسِيبُ", primary: "The Reckoner", gloss: "(suffices & accounts)", sami: 207.8, muad: 71.5 },
+      { no: 41, translit: "Al-Jalil", arabic: "الْجَلِيلُ", primary: "The Majestic", gloss: "(awe-inspiring stature)", sami: 209.6, muad: 73.1 },
+      { no: 42, translit: "Al-Karim", arabic: "الْكَرِيمُ", primary: "The Generous", gloss: "(abundant in nobility)", sami: 211.4, muad: 74.3 },
+      { no: 43, translit: "Ar-Raqib", arabic: "الرَّقِيبُ", primary: "The Watchful", gloss: "(never misses a moment)", sami: 213.2, muad: 76.0 },
+      { no: 44, translit: "Al-Mujib", arabic: "الْمُجِيبُ", primary: "The Responsive", gloss: "(answers every call)", sami: 215.0, muad: 77.3 },
+      { no: 45, translit: "Al-Wasi", arabic: "الْوَاسِعُ", primary: "The Boundless", gloss: "(limitless in mercy)", sami: 216.9, muad: 78.9 },
+      { no: 46, translit: "Al-Hakim", arabic: "الْحَكِيمُ", primary: "The Wise", gloss: "(places all rightly)", sami: 218.5, muad: 80.1 },
+      { no: 47, translit: "Al-Wadud", arabic: "الْوَدُودُ", primary: "The Loving", gloss: "(deep, constant affection)", sami: 220.2, muad: 81.4 },
+      { no: 48, translit: "Al-Majid", arabic: "الْمَجِيدُ", primary: "The Glorious", gloss: "(rich in eternal honor)", sami: 221.9, muad: 82.6 },
+      { no: 49, translit: "Al-Ba'ith", arabic: "الْبَاعِثُ", primary: "The Resurrector", gloss: "(raises life anew)", sami: 252.5, muad: 84.3 },
+      { no: 50, translit: "Ash-Shahid", arabic: "الشَّهِيدُ", primary: "The Witness", gloss: "(present to all events)", sami: 254.2, muad: 87.2 },
+      { no: 51, translit: "Al-Haqq", arabic: "الْحَقُّ", primary: "The Truth", gloss: "(ultimate real essence)", sami: 256.0, muad: 89.8 },
+      { no: 52, translit: "Al-Wakil", arabic: "الْوَكِيلُ", primary: "The Trustee", gloss: "(handles all affairs)", sami: 257.6, muad: 92.2 },
+      { no: 53, translit: "Al-Qawi", arabic: "الْقَوِيُّ", primary: "The Strong", gloss: "(boundless power)", sami: 259.2, muad: 94.7 },
+      { no: 54, translit: "Al-Matin", arabic: "الْمَتِينُ", primary: "The Firm", gloss: "(unshakable solidity)", sami: 260.9, muad: 97.6 },
+      { no: 55, translit: "Al-Wali", arabic: "الْوَلِيُّ", primary: "The Patron", gloss: "(protective loving ally)", sami: 262.6, muad: 100.3 },
+      { no: 56, translit: "Al-Hamid", arabic: "الْحَمِيدُ", primary: "The Praiseworthy", gloss: "(deserves all praise)", sami: 264.2, muad: 103.0 },
+      { no: 57, translit: "Al-Muhsi", arabic: "الْمُحْصِي", primary: "The Enumerator", gloss: "(counts all precisely)", sami: 266.0, muad: 105.6 },
+      { no: 58, translit: "Al-Mubdi", arabic: "الْمُبْدِئُ", primary: "The Originator", gloss: "(starts without pattern)", sami: 267.8, muad: 107.0 },
+      { no: 59, translit: "Al-Mu'id", arabic: "الْمُعِيدُ", primary: "The Restorer", gloss: "(brings back again)", sami: 269.6, muad: 108.4 },
+      { no: 60, translit: "Al-Muhyi", arabic: "الْمُحْيِي", primary: "The Life-Giver", gloss: "(sparks all life)", sami: 273.0, muad: 109.7 },
+      { no: 61, translit: "Al-Mumit", arabic: "الْمُمِيتُ", primary: "The Death-Bringer", gloss: "(ends every lifespan)", sami: 274.8, muad: 111.0 },
+      { no: 62, translit: "Al-Hayy", arabic: "الْحَيُّ", primary: "The Living", gloss: "(alive without end)", sami: 276.6, muad: 112.4 },
+      { no: 63, translit: "Al-Qayyum", arabic: "الْقَيُّومُ", primary: "The Self-Subsisting Sustainer", gloss: "(self-existing, upholds all)", sami: 278.4, muad: 113.8 },
+      { no: 64, translit: "Al-Wajid", arabic: "الْوَاجِدُ", primary: "The Finder", gloss: "(lacks nothing at all)", sami: 280.6, muad: 116.8 },
+      { no: 65, translit: "Al-Majid", arabic: "الْمَاجِدُ", primary: "The Noble", gloss: "(illustrious & lavish)", sami: 282.8, muad: 119.5 },
+      { no: 66, translit: "Al-Wahid", arabic: "الْوَاحِدُ", primary: "The One", gloss: "(sole without partner)", sami: 312.0, muad: 122.0 },
+      { no: 67, translit: "Al-Ahad", arabic: "الْأَحَدُ", primary: "The Unique", gloss: "(indivisible, peerless)", sami: null, muad: 124.2 },
+      { no: 68, translit: "As-Samad", arabic: "الصَّمَدُ", primary: "The Refuge", gloss: "(eternal, all depend on)", sami: 313.8, muad: 125.7 },
+      { no: 69, translit: "Al-Qadir", arabic: "الْقَادِرُ", primary: "The Capable", gloss: "(holds full ability)", sami: 315.4, muad: 127.6 },
+      { no: 70, translit: "Al-Muqtadir", arabic: "الْمُقْتَدِرُ", primary: "The Omnipotent", gloss: "(enforces every decree)", sami: 317.2, muad: 130.0 },
+      { no: 71, translit: "Al-Muqaddim", arabic: "الْمُقَدِّمُ", primary: "The Expediter", gloss: "(brings forward)", sami: 319.0, muad: 132.6 },
+      { no: 72, translit: "Al-Mu'akhkhir", arabic: "الْمُؤَخِّرُ", primary: "The Delayer", gloss: "(holds back in wisdom)", sami: 320.8, muad: 135.4 },
+      { no: 73, translit: "Al-Awwal", arabic: "الْأَوَّلُ", primary: "The First", gloss: "(before all beginnings)", sami: 322.6, muad: 138.2 },
+      { no: 74, translit: "Al-Akhir", arabic: "الْآخِرُ", primary: "The Last", gloss: "(after all endings)", sami: 324.4, muad: 141.0 },
+      { no: 75, translit: "Az-Zahir", arabic: "الظَّاهِرُ", primary: "The Manifest", gloss: "(clear in all signs)", sami: 326.2, muad: 143.6 },
+      { no: 76, translit: "Al-Batin", arabic: "البَاطِنُ", primary: "The Hidden", gloss: "(beyond mortal sight)", sami: 328.0, muad: 146.2 },
+      { no: 77, translit: "Al-Wali", arabic: "الْوَالِي", primary: "The Governor", gloss: "(directs every realm)", sami: 329.8, muad: 148.6 },
+      { no: 78, translit: "Al-Muta'ali", arabic: "الْمُتَعَالِي", primary: "The Transcendent", gloss: "(above every likeness)", sami: 331.4, muad: 151.1 },
+      { no: 79, translit: "Al-Barr", arabic: "الْبَرُّ", primary: "The Benign", gloss: "(pure kindness)", sami: 333.1, muad: 154.0 },
+      { no: 80, translit: "At-Tawwab", arabic: "التَّوَّابُ", primary: "The Relenting", gloss: "(welcomes return often)", sami: 334.7, muad: 156.6 },
+      { no: 81, translit: "Al-Muntaqim", arabic: "الْمُنْتَقِمُ", primary: "The Avenger", gloss: "(repays unrepentant evil)", sami: 336.4, muad: 159.4 },
+      { no: 82, translit: "Al-'Afuw", arabic: "الْعَفُوُّ", primary: "The Pardoner", gloss: "(erases sins fully)", sami: 338.1, muad: 162.4 },
+      { no: 83, translit: "Ar-Ra'uf", arabic: "الرَّؤُوفُ", primary: "The Compassionate", gloss: "(tender, gentle pity)", sami: 368.0, muad: 165.0 },
+      { no: 84, translit: "Malik-ul-Mulk", arabic: "مَالِكُ اَلْمُلْكِ", primary: "The Sovereign", gloss: "(owns all dominion)", sami: 375.5, muad: 167.2 },
+      { no: 85, translit: "Dhul-Jalali-wal-Ikram", arabic: "ذُو اَلْجَلَالِ وَالْإِكْرَامِ", primary: "The Revered", gloss: "(Lord of awe & honor)", sami: 380.0, muad: 170.0 },
+      { no: 86, translit: "Al-Muqsit", arabic: "الْمُقْسِطُ", primary: "The Equitable", gloss: "(restores fair balance)", sami: 414.2, muad: 176.0 },
+      { no: 87, translit: "Al-Jami", arabic: "الْجَامِعُ", primary: "The Gatherer", gloss: "(unites all together)", sami: 416.0, muad: 178.4 },
+      { no: 88, translit: "Al-Ghani", arabic: "الْغَنِيُّ", primary: "The Self-Sufficient", gloss: "(rich, needing none)", sami: 417.8, muad: 181.5 },
+      { no: 89, translit: "Al-Mughni", arabic: "الْمُغْنِي", primary: "The Enricher", gloss: "(grants sufficiency)", sami: 419.6, muad: 184.0 },
+      { no: 90, translit: "Al-Mani", arabic: "الْمَانِعُ", primary: "The Preventer", gloss: "(shields from harm)", sami: 421.4, muad: 187.2 },
+      { no: 91, translit: "Ad-Darr", arabic: "الضَّارُّ", primary: "The Afflicter", gloss: "(ordains tests in wisdom)", sami: 423.2, muad: 189.4 },
+      { no: 92, translit: "An-Nafi", arabic: "النَّافِعُ", primary: "The Benefactor", gloss: "(creates all benefit)", sami: 425.0, muad: 192.2 },
+      { no: 93, translit: "An-Nur", arabic: "النُّورُ", primary: "The Light", gloss: "(illuminates creation)", sami: 426.8, muad: 194.6 },
+      { no: 94, translit: "Al-Hadi", arabic: "الْهَادِي", primary: "The Guide", gloss: "(leads to the truth)", sami: 428.5, muad: 197.4 },
+      { no: 95, translit: "Al-Badi", arabic: "الْبَدِيعُ", primary: "The Innovator", gloss: "(invents uniquely)", sami: 430.2, muad: 199.8 },
+      { no: 96, translit: "Al-Baqi", arabic: "الْبَاقِي", primary: "The Everlasting", gloss: "(remains forever)", sami: 431.9, muad: 202.8 },
+      { no: 97, translit: "Al-Warith", arabic: "الْوَارِثُ", primary: "The Inheritor", gloss: "(remains when all pass)", sami: 433.6, muad: 205.2 },
+      { no: 98, translit: "Ar-Rashid", arabic: "الرَّشِيدُ", primary: "The Prudent", gloss: "(directs rightly)", sami: 435.4, muad: 207.8 },
+      { no: 99, translit: "As-Sabur", arabic: "الصَّبُورُ", primary: "The Patient", gloss: "(never rushes wrath)", sami: 437.2, muad: 210.4 }
+    ];
+
+    const VIDEOS = {
+      sami: {
+        id: 'tTao6LY05zw',
+        label: 'Sami Yusuf',
+        title: 'Sami Yusuf - The 99 Names (أسماء الله الحسنى) #worldmusic',
+        url: 'https://www.youtube.com/watch?v=tTao6LY05zw',
+        duration: 518,
+        durationLabel: '8:38',
+        note: 'Skips #67 Al-Ahad (Abu Hurairah list) · Ends with Allāh (7:22)',
+        hasSkip: true,
+        metaRight: 'Sami Yusuf: 98 V3 names + Allāh coda (7:22)',
+        coda: { no: 'Allāh', translit: 'Allāh', arabic: 'اللّٰهُ', primary: 'God', gloss: '(coda in Sami Yusuf recording)', ts: 442.0 },
+        interludes: [
+          { start: 0, end: 82.5, label: 'Intro', nextNo: 1 },
+          { start: 111.5, end: 138.8, label: 'Instrumental Interlude', nextNo: 17 },
+          { start: 171.5, end: 195.0, label: 'Instrumental Interlude', nextNo: 33 },
+          { start: 226.0, end: 252.5, label: 'Instrumental Interlude', nextNo: 49 },
+          { start: 287.0, end: 312.0, label: 'Instrumental Interlude', nextNo: 66 },
+          { start: 343.0, end: 368.0, label: 'Instrumental Interlude', nextNo: 83 },
+          { start: 386.5, end: 414.2, label: 'Instrumental Interlude', nextNo: 86 },
+          { start: 447.0, end: 518.0, label: 'Outro', nextNo: null }
+        ]
+      },
+      muad: {
+        id: 'tlCrFUVvopI',
+        label: 'Muad',
+        title: 'Muad - 99 Names Of Allah (Vocals Only)',
+        url: 'https://www.youtube.com/watch?v=tlCrFUVvopI',
+        duration: 251,
+        durationLabel: '4:11',
+        note: 'All 99 Names in exact V3 order (including #67 Al-Ahad at 2:04)',
+        hasSkip: false,
+        metaRight: 'Muad: All 99 V3 names (0:19 – 3:32)',
+        coda: null,
+        interludes: [
+          { start: 0, end: 19.2, label: 'Intro', nextNo: 1 },
+          { start: 214.0, end: 251.0, label: 'Outro & Reprise', nextNo: null }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      mode: 'sami',          // 'sami' | 'muad'
+      playing: false,
+      currentTime: 0,
+      offset: 0,             // -1 | -0.25 | 0 | 0.25 | 1
+      speed: 1,
+      autoScroll: true,
+      activeKey: null,       // row number (1..99) or 'coda'
+      theme: 'parchment',    // 'parchment' | 'slate'
+      ytCollapsed: false,
+      drawerOpen: false,
+      ytReady: false,
+      ytAvailable: false,
+      ytPlaying: false,
+      timerRaf: null,
+      lastTickMs: 0,
+      draggingScrub: false
+    };
+
+    let ytPlayer = null;
+    let ytPollTimer = null;
+    let toastTimer = null;
+
+    // Load safe persisted preferences
+    try {
+      const savedTheme = localStorage.getItem('asma_v3_theme');
+      if (savedTheme === 'slate' || savedTheme === 'parchment') {
+        state.theme = savedTheme;
+      }
+      const savedOffset = parseFloat(localStorage.getItem('asma_v3_offset'));
+      if ([-1, -0.25, 0, 0.25, 1].includes(savedOffset)) {
+        state.offset = savedOffset;
+      }
+    } catch (e) { /* ignore storage errors */ }
+
+    // DOM References
+    const el = {
+      html: document.documentElement,
+      stickyShell: document.getElementById('sticky-shell'),
+      btnDrawerToggle: document.getElementById('btn-drawer-toggle'),
+      drawerToggleLabel: document.getElementById('drawer-toggle-label'),
+      btnCompactMode: document.getElementById('btn-compact-mode'),
+      compactModeLabel: document.getElementById('compact-mode-label'),
+      miniProgressFill: document.getElementById('mini-progress-fill'),
+      metaThemeColor: document.getElementById('meta-theme-color'),
+      tabSami: document.getElementById('tab-sami'),
+      tabMuad: document.getElementById('tab-muad'),
+      trackNote: document.getElementById('track-note'),
+      trackNoteText: document.getElementById('track-note-text'),
+      btnPlay: document.getElementById('btn-play'),
+      iconPlay: document.getElementById('icon-play'),
+      iconPause: document.getElementById('icon-pause'),
+      btnRestart: document.getElementById('btn-restart'),
+      btnOpenYtInline: document.getElementById('btn-open-yt-inline'),
+      standaloneTip: document.getElementById('standalone-tip'),
+      timeReadout: document.getElementById('time-readout'),
+      scrubberTrack: document.getElementById('scrubber-track'),
+      scrubberInterludes: document.getElementById('scrubber-interludes'),
+      scrubberFill: document.getElementById('scrubber-fill'),
+      scrubberThumb: document.getElementById('scrubber-thumb'),
+      nowPill: document.getElementById('now-pill'),
+      btnAutoscroll: document.getElementById('btn-autoscroll'),
+      speedSelect: document.getElementById('speed-select'),
+      syncBadge: document.getElementById('sync-badge'),
+      syncBadgeText: document.getElementById('sync-badge-text'),
+      btnToggleYt: document.getElementById('btn-toggle-yt'),
+      ytToggleLabel: document.getElementById('yt-toggle-label'),
+      ytPanel: document.getElementById('yt-panel'),
+      ytVideoTitle: document.getElementById('yt-video-title'),
+      ytExternalLink: document.getElementById('yt-external-link'),
+      ytFrameBox: document.getElementById('yt-frame-box'),
+      ytFallback: document.getElementById('yt-fallback'),
+      ytFallbackText: document.getElementById('yt-fallback-text'),
+      btnYtFallbackLink: document.getElementById('btn-yt-fallback-link'),
+      btnRetryEmbed: document.getElementById('btn-retry-embed'),
+      btnTheme: document.getElementById('btn-theme'),
+      themeLabel: document.getElementById('theme-label'),
+      themeIcon: document.getElementById('theme-icon'),
+      tableMetaRight: document.getElementById('table-meta-right'),
+      tbody: document.getElementById('names-tbody'),
+      toast: document.getElementById('toast')
+    };
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function formatTime(sec) {
+      const clamped = Math.max(0, sec || 0);
+      const m = Math.floor(clamped / 60);
+      const s = Math.floor(clamped % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function getActiveVideo() {
+      return VIDEOS[state.mode];
+    }
+
+    function getTimelineEntries() {
+      const v = getActiveVideo();
+      const entries = [];
+      for (const item of NAMES) {
+        const ts = item[state.mode];
+        if (ts !== null && typeof ts === 'number') {
+          entries.push({ key: item.no, ts, item });
+        }
+      }
+      if (v.coda) {
+        entries.push({ key: 'coda', ts: v.coda.ts, item: v.coda });
+      }
+      entries.sort((a, b) => a.ts - b.ts);
+      return entries;
+    }
+
+    function applyTheme() {
+      el.html.setAttribute('data-theme', state.theme);
+      if (el.metaThemeColor) {
+        el.metaThemeColor.setAttribute('content', state.theme === 'slate' ? '#0f1614' : '#134e3e');
+      }
+      if (state.theme === 'slate') {
+        el.themeLabel.textContent = 'Light';
+        el.themeIcon.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+      } else {
+        el.themeLabel.textContent = 'Dark';
+        el.themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      }
+    }
+
+    // =========================================================================
+    // 4. RENDERING
+    // =========================================================================
+    function renderScrubberInterludes() {
+      const v = getActiveVideo();
+      const html = v.interludes
+        .filter(seg => seg.label === 'Instrumental Interlude')
+        .map(seg => {
+          const left = (seg.start / v.duration) * 100;
+          const width = ((seg.end - seg.start) / v.duration) * 100;
+          return `<div class="scrubber-interlude" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%" title="${seg.label}"></div>`;
+        })
+        .join('');
+      el.scrubberInterludes.innerHTML = html;
+    }
+
+    function renderTable() {
+      const v = getActiveVideo();
+      const rows = NAMES.map(item => {
+        const ts = item[state.mode];
+        const isSkipped = ts === null;
+        const tsText = isSkipped ? '—' : formatTime(ts);
+        const skipBadge = isSkipped
+          ? `<div class="skip-pill">Skipped in Sami Yusuf</div>`
+          : '';
+
+        return `
+          <tr class="name-row${isSkipped ? ' is-skipped' : ''}" data-key="${item.no}" id="row-${item.no}">
+            <td>
+              <div class="num-cell">
+                <span class="num-badge">${item.no}</span>
+                <span class="ts-chip">${tsText}</span>
+              </div>
+            </td>
+            <td>
+              <div class="translit-text">${item.translit}</div>
+            </td>
+            <td>
+              <div class="arabic-text" lang="ar" dir="rtl">${item.arabic}</div>
+            </td>
+            <td>
+              <div class="meaning-primary">${item.primary}</div>
+              <div class="meaning-gloss">${item.gloss}</div>
+              ${skipBadge}
+            </td>
+          </tr>
+        `;
+      });
+
+      if (v.coda) {
+        const c = v.coda;
+        rows.push(`
+          <tr class="name-row is-coda" data-key="coda" id="row-coda">
+            <td>
+              <div class="num-cell">
+                <span class="num-badge" style="font-size:10px;padding:0 5px;">Coda</span>
+                <span class="ts-chip">${formatTime(c.ts)}</span>
+              </div>
+            </td>
+            <td>
+              <div class="translit-text">${c.translit}</div>
+            </td>
+            <td>
+              <div class="arabic-text" lang="ar" dir="rtl">${c.arabic}</div>
+            </td>
+            <td>
+              <div class="meaning-primary">${c.primary}</div>
+              <div class="meaning-gloss">${c.gloss}</div>
+              <div class="coda-pill">Added after #99 As-Sabur</div>
+            </td>
+          </tr>
+        `);
+      }
+
+      el.tbody.innerHTML = rows.join('');
+    }
+
+    function renderModeChrome() {
+      const v = getActiveVideo();
+      el.tabSami.classList.toggle('active', state.mode === 'sami');
+      el.tabSami.setAttribute('aria-selected', String(state.mode === 'sami'));
+      el.tabMuad.classList.toggle('active', state.mode === 'muad');
+      el.tabMuad.setAttribute('aria-selected', String(state.mode === 'muad'));
+
+      el.trackNote.classList.toggle('has-skip', v.hasSkip);
+      el.trackNoteText.textContent = v.note;
+      if (el.compactModeLabel) {
+        el.compactModeLabel.textContent = state.mode === 'sami' ? 'Sami 8:38' : 'Muad 4:11';
+      }
+      el.ytVideoTitle.textContent = v.title;
+      el.ytExternalLink.href = v.url;
+      if (el.btnOpenYtInline) el.btnOpenYtInline.href = v.url;
+      if (el.btnYtFallbackLink) el.btnYtFallbackLink.href = v.url;
+      el.tableMetaRight.textContent = v.metaRight;
+      el.scrubberTrack.setAttribute('aria-valuemax', String(v.duration));
+
+      renderScrubberInterludes();
+      renderTable();
+      updateSyncDisplay(false);
+    }
+
+    function updatePlayIcons() {
+      el.iconPlay.style.display = state.playing ? 'none' : 'block';
+      el.iconPause.style.display = state.playing ? 'block' : 'none';
+    }
+
+    function updateSyncBadge() {
+      if (state.ytPlaying) {
+        el.syncBadge.classList.add('yt-live');
+        el.syncBadgeText.textContent = 'YouTube Sync';
+      } else {
+        el.syncBadge.classList.remove('yt-live');
+        el.syncBadgeText.textContent = state.playing ? 'Timer Sync' : 'Timer Ready';
+      }
+    }
+
+    function findActiveState(effectiveTime) {
+      const v = getActiveVideo();
+      const entries = getTimelineEntries();
+
+      // Check interludes / intro / outro
+      for (const seg of v.interludes) {
+        if (effectiveTime >= seg.start && effectiveTime < seg.end) {
+          return { key: null, interlude: seg };
+        }
+      }
+
+      let found = null;
+      for (let i = 0; i < entries.length; i++) {
+        if (effectiveTime >= entries[i].ts) {
+          found = entries[i];
+        } else {
+          break;
+        }
+      }
+      return { key: found ? found.key : null, entry: found, interlude: null };
+    }
+
+    function updateSyncDisplay(shouldScroll) {
+      const v = getActiveVideo();
+      const t = Math.max(0, Math.min(v.duration, state.currentTime));
+      const pct = v.duration > 0 ? (t / v.duration) * 100 : 0;
+
+      el.timeReadout.textContent = `${formatTime(t)} / ${v.durationLabel}`;
+      el.scrubberFill.style.width = pct.toFixed(3) + '%';
+      el.scrubberThumb.style.left = pct.toFixed(3) + '%';
+      if (el.miniProgressFill) {
+        el.miniProgressFill.style.width = pct.toFixed(3) + '%';
+      }
+      el.scrubberTrack.setAttribute('aria-valuenow', String(Math.floor(t)));
+
+      const effective = t + state.offset;
+      const resolved = findActiveState(effective);
+
+      if (resolved.interlude) {
+        el.nowPill.classList.add('interlude');
+        if (resolved.interlude.nextNo) {
+          const nextItem = NAMES.find(n => n.no === resolved.interlude.nextNo);
+          const nextTs = nextItem ? nextItem[state.mode] : null;
+          el.nowPill.textContent = `${resolved.interlude.label} · Next: #${nextItem.no} ${nextItem.translit} (${formatTime(nextTs)})`;
+        } else {
+          el.nowPill.textContent = resolved.interlude.label;
+        }
+      } else if (resolved.entry) {
+        el.nowPill.classList.remove('interlude');
+        const label = resolved.key === 'coda'
+          ? `Coda · Allāh`
+          : `#${resolved.entry.item.no} · ${resolved.entry.item.translit}`;
+        el.nowPill.textContent = label;
+      } else {
+        el.nowPill.classList.remove('interlude');
+        el.nowPill.textContent = 'Ready · Click any row or Play';
+      }
+
+      if (resolved.key !== state.activeKey) {
+        if (state.activeKey !== null) {
+          const prevRow = document.getElementById(`row-${state.activeKey}`);
+          if (prevRow) prevRow.classList.remove('is-active');
+        }
+        state.activeKey = resolved.key;
+        if (resolved.key !== null) {
+          const nextRow = document.getElementById(`row-${resolved.key}`);
+          if (nextRow) {
+            nextRow.classList.add('is-active');
+            if (shouldScroll && state.autoScroll) {
+              nextRow.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. STANDALONE TIMER ENGINE
+    // =========================================================================
+    function stopStandaloneLoop() {
+      if (state.timerRaf !== null) {
+        cancelAnimationFrame(state.timerRaf);
+        state.timerRaf = null;
+      }
+    }
+
+    function tickStandalone(nowMs) {
+      if (!state.playing || state.ytPlaying) {
+        stopStandaloneLoop();
+        return;
+      }
+      const deltaSec = Math.max(0, (nowMs - state.lastTickMs) / 1000);
+      state.lastTickMs = nowMs;
+
+      const v = getActiveVideo();
+      state.currentTime += deltaSec * state.speed;
+      if (state.currentTime >= v.duration) {
+        state.currentTime = v.duration;
+        state.playing = false;
+        updatePlayIcons();
+        updateSyncBadge();
+        updateSyncDisplay(false);
+        stopStandaloneLoop();
+        return;
+      }
+
+      updateSyncDisplay(true);
+      state.timerRaf = requestAnimationFrame(tickStandalone);
+    }
+
+    function startPlayback() {
+      if (state.currentTime >= getActiveVideo().duration - 0.1) {
+        state.currentTime = 0;
+      }
+      state.playing = true;
+      if (state.drawerOpen && window.innerHeight < 760) {
+        setDrawerOpen(false);
+      }
+      updatePlayIcons();
+
+      if (state.ytReady && state.ytAvailable && ytPlayer && typeof ytPlayer.playVideo === 'function') {
+        try {
+          ytPlayer.seekTo(Math.max(0, state.currentTime - state.offset), true);
+          ytPlayer.setPlaybackRate(state.speed);
+          ytPlayer.playVideo();
+        } catch (e) { /* fallback to standalone timer */ }
+      }
+
+      state.lastTickMs = performance.now();
+      stopStandaloneLoop();
+      state.timerRaf = requestAnimationFrame(tickStandalone);
+      updateSyncBadge();
+    }
+
+    function pausePlayback() {
+      state.playing = false;
+      stopStandaloneLoop();
+      if (state.ytReady && state.ytAvailable && ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
+        try {
+          ytPlayer.pauseVideo();
+        } catch (e) { /* ignore */ }
+      }
+      state.ytPlaying = false;
+      updatePlayIcons();
+      updateSyncBadge();
+    }
+
+    function seekToTime(targetSec, autoPlayOnJump) {
+      const v = getActiveVideo();
+      const clamped = Math.max(0, Math.min(v.duration, targetSec));
+      state.currentTime = clamped;
+      state.lastTickMs = performance.now();
+
+      if (state.ytReady && state.ytAvailable && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+        try {
+          ytPlayer.seekTo(Math.max(0, clamped - state.offset), true);
+          if (autoPlayOnJump && !state.ytPlaying && typeof ytPlayer.playVideo === 'function') {
+            ytPlayer.playVideo();
+          }
+        } catch (e) { /* ignore */ }
+      }
+
+      updateSyncDisplay(true);
+    }
+
+    // =========================================================================
+    // 6. YOUTUBE IFRAME API INTEGRATION (with graceful fallback)
+    // =========================================================================
+    function startYtPolling() {
+      if (ytPollTimer) clearInterval(ytPollTimer);
+      ytPollTimer = setInterval(() => {
+        if (!state.ytReady || !state.ytAvailable || !ytPlayer) return;
+        try {
+          if (typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() === 1) {
+            const ytTime = ytPlayer.getCurrentTime();
+            if (typeof ytTime === 'number' && !isNaN(ytTime)) {
+              state.currentTime = ytTime;
+              if (!state.playing) {
+                state.playing = true;
+                updatePlayIcons();
+              }
+              if (!state.ytPlaying) {
+                state.ytPlaying = true;
+                stopStandaloneLoop();
+                updateSyncBadge();
+              }
+              updateSyncDisplay(true);
+            }
+          }
+        } catch (e) { /* ignore */ }
+      }, 150);
+    }
+
+    function isValidHttpOrigin() {
+      try {
+        const o = window.location.origin;
+        return typeof o === 'string' && o !== 'null' && (o.startsWith('http://') || o.startsWith('https://'));
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function buildEmbedUrl(videoId) {
+      const params = new URLSearchParams({
+        enablejsapi: '1',
+        playsinline: '1',
+        rel: '0'
+      });
+      if (isValidHttpOrigin()) {
+        params.set('origin', window.location.origin);
+      }
+      return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+    }
+
+    function enterCompanionFallback(reasonText) {
+      state.ytAvailable = false;
+      state.ytPlaying = false;
+      el.ytPanel.classList.add('error-mode');
+      el.ytPanel.classList.remove('collapsed');
+      state.ytCollapsed = false;
+      el.ytToggleLabel.textContent = 'Hide Bar';
+      el.ytFallback.classList.add('visible');
+      el.standaloneTip.classList.add('visible');
+      if (reasonText && el.ytFallbackText) {
+        el.ytFallbackText.textContent = reasonText;
+      }
+      updateSyncBadge();
+    }
+
+    function createYtIframe(videoId) {
+      if (!el.ytFrameBox) return null;
+      const iframe = document.createElement('iframe');
+      iframe.id = 'yt-player';
+      iframe.src = buildEmbedUrl(videoId);
+      iframe.title = 'YouTube video player';
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', '');
+      el.ytFrameBox.innerHTML = '';
+      el.ytFrameBox.appendChild(iframe);
+      return iframe;
+    }
+
+    function initYtPlayerInstance() {
+      const v = getActiveVideo();
+      if (!window.YT || typeof window.YT.Player !== 'function') return;
+      try {
+        const playerVars = {
+          playsinline: 1,
+          rel: 0
+        };
+        if (isValidHttpOrigin()) {
+          playerVars.origin = window.location.origin;
+        }
+        // Attach YT.Player to the existing youtube-nocookie iframe with referrerpolicy & allow
+        const existingIframe = document.getElementById('yt-player');
+        if (!existingIframe || existingIframe.tagName !== 'IFRAME') {
+          createYtIframe(v.id);
+        }
+        ytPlayer = new YT.Player('yt-player', {
+          host: 'https://www.youtube-nocookie.com',
+          videoId: v.id,
+          playerVars: playerVars,
+          events: {
+            onReady: function () {
+              state.ytReady = true;
+              state.ytAvailable = true;
+              el.ytPanel.classList.remove('error-mode');
+              el.ytFallback.classList.remove('visible');
+              el.standaloneTip.classList.remove('visible');
+              el.ytToggleLabel.textContent = state.ytCollapsed ? 'Show Video' : 'Hide Video';
+              try {
+                ytPlayer.setPlaybackRate(state.speed);
+              } catch (e) { /* ignore */ }
+              startYtPolling();
+            },
+            onStateChange: function (evt) {
+              if (!window.YT || !YT.PlayerState) return;
+              if (evt.data === YT.PlayerState.PLAYING) {
+                state.ytPlaying = true;
+                state.playing = true;
+                stopStandaloneLoop();
+                updatePlayIcons();
+                updateSyncBadge();
+              } else if (evt.data === YT.PlayerState.PAUSED || evt.data === YT.PlayerState.ENDED) {
+                state.ytPlaying = false;
+                state.playing = false;
+                stopStandaloneLoop();
+                updatePlayIcons();
+                updateSyncBadge();
+              }
+            },
+            onError: function (evt) {
+              const code = evt && evt.data;
+              const msg = code === 153
+                ? 'YouTube Error 153 (preview origin blocked). Open the video in YouTube / split-screen and press Play above to stay in lock-step.'
+                : `YouTube embed unavailable (code ${code || 'blocked'}). Open in YouTube / split-screen and press Play above to stay in lock-step.`;
+              enterCompanionFallback(msg);
+            }
+          }
+        });
+      } catch (e) {
+        enterCompanionFallback('Embed unavailable in this preview. Tap Play on YouTube, then press Play above to stay in lock-step.');
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      initYtPlayerInstance();
+    };
+
+    function loadYouTubeApi() {
+      const v = getActiveVideo();
+      const iframe = createYtIframe(v.id);
+      // If preview origin is null/non-http(s), proactively surface the compact companion tip after short grace period
+      const timeoutMs = isValidHttpOrigin() ? 5000 : 2800;
+      setTimeout(() => {
+        if (!state.ytReady) {
+          enterCompanionFallback(
+            isValidHttpOrigin()
+              ? 'YouTube embed did not finish loading. Open in YouTube / split-screen and press Play above to stay in lock-step.'
+              : 'Embed restricted in mobile preview (null origin / Error 153). Open in YouTube / split-screen and press Play above to stay in lock-step.'
+          );
+        }
+      }, timeoutMs);
+
+      try {
+        if (window.YT && typeof window.YT.Player === 'function') {
+          initYtPlayerInstance();
+          return;
+        }
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        tag.async = true;
+        tag.onerror = () => {
+          enterCompanionFallback('YouTube player script blocked in this preview. Open in YouTube / split-screen and press Play above to stay in lock-step.');
+        };
+        document.head.appendChild(tag);
+      } catch (e) {
+        enterCompanionFallback('Embed unavailable in this preview. Tap Play on YouTube, then press Play above to stay in lock-step.');
+      }
+    }
+
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+      pausePlayback();
+      state.mode = newMode;
+      state.currentTime = 0;
+      state.activeKey = null;
+
+      if (state.ytReady && state.ytAvailable && ytPlayer && typeof ytPlayer.cueVideoById === 'function') {
+        try {
+          ytPlayer.cueVideoById(getActiveVideo().id, 0);
+        } catch (e) { /* ignore */ }
+      } else {
+        const iframe = document.getElementById('yt-player');
+        if (iframe && iframe.tagName === 'IFRAME' && !el.ytPanel.classList.contains('error-mode')) {
+          iframe.src = buildEmbedUrl(getActiveVideo().id);
+        }
+      }
+
+      renderModeChrome();
+      updateSyncBadge();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast(`Switched to ${getActiveVideo().label} (${getActiveVideo().durationLabel})`);
+    }
+
+    function setDrawerOpen(open) {
+      state.drawerOpen = Boolean(open);
+      el.stickyShell.classList.toggle('drawer-collapsed', !state.drawerOpen);
+      el.btnDrawerToggle.classList.toggle('active', state.drawerOpen);
+      el.btnDrawerToggle.setAttribute('aria-expanded', String(state.drawerOpen));
+      if (el.drawerToggleLabel) {
+        el.drawerToggleLabel.textContent = state.drawerOpen ? 'Hide' : 'Controls';
+      }
+    }
+
+    // =========================================================================
+    // 7. EVENT BINDINGS
+    // =========================================================================
+    el.btnDrawerToggle.addEventListener('click', () => setDrawerOpen(!state.drawerOpen));
+    el.btnCompactMode.addEventListener('click', () => {
+      switchMode(state.mode === 'sami' ? 'muad' : 'sami');
+    });
+    el.tabSami.addEventListener('click', () => switchMode('sami'));
+    el.tabMuad.addEventListener('click', () => switchMode('muad'));
+
+    el.btnPlay.addEventListener('click', () => {
+      if (state.playing) pausePlayback();
+      else startPlayback();
+    });
+
+    el.btnRestart.addEventListener('click', () => {
+      seekToTime(0, false);
+      showToast('Reset to 0:00');
+    });
+
+    el.btnAutoscroll.addEventListener('click', () => {
+      state.autoScroll = !state.autoScroll;
+      el.btnAutoscroll.classList.toggle('active', state.autoScroll);
+      el.btnAutoscroll.querySelector('span').textContent = state.autoScroll ? 'Auto-Scroll: ON' : 'Auto-Scroll: OFF';
+      if (state.autoScroll && state.activeKey !== null) {
+        const activeRow = document.getElementById(`row-${state.activeKey}`);
+        if (activeRow) activeRow.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    });
+
+    el.speedSelect.addEventListener('change', (e) => {
+      const rate = parseFloat(e.target.value);
+      if (!isNaN(rate)) {
+        state.speed = rate;
+        if (state.ytReady && state.ytAvailable && ytPlayer && typeof ytPlayer.setPlaybackRate === 'function') {
+          try { ytPlayer.setPlaybackRate(rate); } catch (err) { /* ignore */ }
+        }
+        showToast(`Speed set to ${rate}×`);
+      }
+    });
+
+    document.querySelectorAll('.nudge-btn').forEach(btn => {
+      const val = parseFloat(btn.dataset.offset);
+      if (val === state.offset) btn.classList.add('active');
+      else btn.classList.remove('active');
+
+      btn.addEventListener('click', () => {
+        state.offset = val;
+        document.querySelectorAll('.nudge-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        try { localStorage.setItem('asma_v3_offset', String(val)); } catch (e) { /* ignore */ }
+        updateSyncDisplay(false);
+        showToast(`Timing offset set to ${val > 0 ? '+' : ''}${val}s`);
+      });
+    });
+
+    el.btnToggleYt.addEventListener('click', () => {
+      state.ytCollapsed = !state.ytCollapsed;
+      el.ytPanel.classList.toggle('collapsed', state.ytCollapsed);
+      const isErr = el.ytPanel.classList.contains('error-mode');
+      el.ytToggleLabel.textContent = state.ytCollapsed
+        ? (isErr ? 'Show YT Link' : 'Show Video')
+        : (isErr ? 'Hide Bar' : 'Hide Video');
+    });
+
+    if (el.btnRetryEmbed) {
+      el.btnRetryEmbed.addEventListener('click', () => {
+        el.ytPanel.classList.remove('error-mode', 'collapsed');
+        state.ytCollapsed = false;
+        state.ytReady = false;
+        el.ytToggleLabel.textContent = 'Hide Video';
+        el.ytFallback.classList.remove('visible');
+        loadYouTubeApi();
+        showToast('Retrying YouTube embed...');
+      });
+    }
+
+    el.btnTheme.addEventListener('click', () => {
+      state.theme = state.theme === 'parchment' ? 'slate' : 'parchment';
+      applyTheme();
+      try { localStorage.setItem('asma_v3_theme', state.theme); } catch (e) { /* ignore */ }
+    });
+
+    // Click any row to jump
+    el.tbody.addEventListener('click', (e) => {
+      const row = e.target.closest('tr.name-row');
+      if (!row) return;
+      const key = row.dataset.key;
+      if (key === 'coda') {
+        const v = getActiveVideo();
+        if (v.coda) {
+          seekToTime(v.coda.ts - state.offset, false);
+          showToast(`Jumped to Allāh coda (${formatTime(v.coda.ts)})`);
+        }
+        return;
+      }
+      const no = parseInt(key, 10);
+      const item = NAMES.find(n => n.no === no);
+      if (!item) return;
+
+      const ts = item[state.mode];
+      if (ts === null) {
+        showToast(`#${item.no} ${item.translit} is skipped in Sami Yusuf's Abu Hurairah recording. Switch to Muad (2:04) to hear it.`);
+        return;
+      }
+      seekToTime(ts - state.offset, false);
+    });
+
+    // Scrubber pointer interaction
+    function scrubFromClientX(clientX) {
+      const rect = el.scrubberTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const v = getActiveVideo();
+      seekToTime(ratio * v.duration, false);
+    }
+
+    el.scrubberTrack.addEventListener('pointerdown', (e) => {
+      state.draggingScrub = true;
+      el.scrubberTrack.setPointerCapture(e.pointerId);
+      scrubFromClientX(e.clientX);
+    });
+
+    el.scrubberTrack.addEventListener('pointermove', (e) => {
+      if (!state.draggingScrub) return;
+      scrubFromClientX(e.clientX);
+    });
+
+    el.scrubberTrack.addEventListener('pointerup', (e) => {
+      state.draggingScrub = false;
+      try { el.scrubberTrack.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.playing) pausePlayback();
+        else startPlayback();
+      } else if (e.key === 'r' || e.key === 'R') {
+        seekToTime(0, false);
+        showToast('Reset to 0:00');
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const entries = getTimelineEntries();
+        if (!entries.length) return;
+        let idx = entries.findIndex(en => en.key === state.activeKey);
+        if (e.key === 'ArrowDown') idx = Math.min(entries.length - 1, idx + 1);
+        else idx = Math.max(0, idx <= 0 ? 0 : idx - 1);
+        seekToTime(entries[idx].ts - state.offset, false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerHeight < 620 && state.drawerOpen) {
+        setDrawerOpen(false);
+      }
+    });
+
+    // Initialize (drawer starts collapsed so the 99 Names list is immediately visible on mobile/split-screen)
+    setDrawerOpen(false);
+    applyTheme();
+    renderModeChrome();
+    updatePlayIcons();
+    updateSyncBadge();
+    loadYouTubeApi();
+  </script>
+</body>
+</html>

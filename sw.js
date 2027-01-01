@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asma-v3-shell-v2';
+const CACHE_NAME = 'asma-v3-shell-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',

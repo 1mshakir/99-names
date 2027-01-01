@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asma-v3-shell-v1';
+const CACHE_NAME = 'asma-v3-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -36,7 +36,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Network-first for HTML navigation so GitHub Pages updates appear immediately
-  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
+  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html') || url.pathname.endsWith('manifest.json')) {
     event.respondWith(
       fetch(req)
         .then((res) => {
